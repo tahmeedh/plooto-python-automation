@@ -1,0 +1,42 @@
+import re
+from playwright.sync_api import Playwright, sync_playwright, expect
+
+
+def run(playwright: Playwright) -> None:
+    browser = playwright.chromium.launch(headless=False)
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto("https://app.plooto.com/")
+    page.get_by_label("Email Address *").click()
+    page.get_by_label("Email Address *").click(button="right")
+    page.get_by_label("Email Address *").click()
+    page.get_by_label("Email Address *").fill("tahmeedhossain@gmail.com")
+    page.get_by_label("Email Address *").press("Tab")
+    page.get_by_label("Password *").fill("Test1234!")
+    page.get_by_role("button", name="Sign In", exact=True).click()
+    page.get_by_text("Accounting and Bookkeeping").click()
+    page.get_by_placeholder("Name of Company").click()
+    page.get_by_placeholder("Name of Company").fill("Cars2U")
+    page.get_by_placeholder("Name of Company").press("Tab")
+    page.get_by_placeholder("(555)-555-5555 ext.").click()
+    page.get_by_placeholder("(555)-555-5555 ext.").fill("6048185738")
+    page.get_by_placeholder("(555)-555-5555 ext.").click()
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").press("ArrowLeft")
+    page.get_by_placeholder("(555)-555-5555 ext.").fill("+16048185738")
+    page.get_by_placeholder("Select").click()
+    page.get_by_text("Owner/Founder").click()
+    page.get_by_role("button", name="Continue").click()
+    page.get_by_label("Close").click()
+
+    # ---------------------
+    context.close()
+    browser.close()

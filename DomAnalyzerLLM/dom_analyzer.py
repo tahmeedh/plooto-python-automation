@@ -144,10 +144,12 @@ def test_analyze_dom(page: Page):
         print(f"Tag: {elem['tag']}, Text: {elem['text']}, Handler: {elem['clickHandler']}")
     
     # Save detailed results to file
-    with open('dom_analysis_landing_page.json', 'w') as f:
+    import os
+    os.makedirs('dom_content', exist_ok=True)
+    with open('dom_content/dom_analysis_landing_page.json', 'w') as f:
         json.dump(dom_analysis, f, indent=2)
     
-    print(f"\nDetailed analysis saved to dom_analysis_landing_page.json")
+    print(f"\nDetailed analysis saved to dom_content/dom_analysis_landing_page.json")
     print(f"Found {len(dom_analysis['clickable_elements'])} clickable elements")
     print(f"Found {len(dom_analysis['hover_elements'])} hover elements")
     print(f"Found {len(dom_analysis['click_events'])} click events")
